@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Customer Support — Tickets</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div class="branding">
+          <h1>Support Tickets</h1>
+          <p class="subtitle">Track customer issues — no JavaScript required</p>
+        </div>
+
+        <div class="controls">
+          <label class="search">
+            <input
+              type="search"
+              placeholder="Search tickets or customers"
+              aria-label="Search tickets"
+            />
+          </label>
+
+          <!-- Status filter radios (must be before .main to use CSS ~ selectors) -->
+          <input type="radio" name="status-filter" id="filter-all" checked />
+          <input type="radio" name="status-filter" id="filter-open" />
+          <input type="radio" name="status-filter" id="filter-pending" />
+          <input type="radio" name="status-filter" id="filter-closed" />
+
+          <div class="filter-labels">
+            <label for="filter-all" class="filter-pill">All</label>
+            <label for="filter-open" class="filter-pill">Open</label>
+            <label for="filter-pending" class="filter-pill">Pending</label>
+            <label for="filter-closed" class="filter-pill">Closed</label>
+          </div>
+        </div>
+      </header>
+
+      <!-- Ticket selection radios (also must be before .main) -->
+      <input type="radio" name="selected-ticket" id="ticket-1" checked />
+      <input type="radio" name="selected-ticket" id="ticket-2" />
+      <input type="radio" name="selected-ticket" id="ticket-3" />
+      <input type="radio" name="selected-ticket" id="ticket-4" />
+
+      <div class="main">
+        <aside class="tickets" aria-label="Ticket list">
+          <div class="tickets-header">
+            <h2>Tickets</h2>
+            <span class="count">4</span>
+          </div>
+
+          <!-- Ticket items are labels for the corresponding selection radios -->
+          <label
+            for="ticket-1"
+            class="ticket"
+            data-status="open"
+            data-priority="high"
+          >
+            <div class="ticket-left">
+              <div class="avatar">SA</div>
+              <div class="meta">
+                <div class="title">Payment not processed</div>
+                <div class="details">John Doe — 2m ago</div>
+              </div>
+            </div>
+            <div class="ticket-right">
+              <span class="priority">High</span>
+              <span class="status">Open</span>
+            </div>
+          </label>
+
+          <label
+            for="ticket-2"
+            class="ticket"
+            data-status="pending"
+            data-priority="medium"
+          >
+            <div class="ticket-left">
+              <div class="avatar">MB</div>
+              <div class="meta">
+                <div class="title">Feature request: export CSV</div>
+                <div class="details">Maria B. — 1h ago</div>
+              </div>
+            </div>
+            <div class="ticket-right">
+              <span class="priority">Medium</span>
+              <span class="status">Pending</span>
+            </div>
+          </label>
+
+          <label
+            for="ticket-3"
+            class="ticket"
+            data-status="open"
+            data-priority="urgent"
+          >
+            <div class="ticket-left">
+              <div class="avatar">KL</div>
+              <div class="meta">
+                <div class="title">Site down for some users</div>
+                <div class="details">Kevin L. — 4h ago</div>
+              </div>
+            </div>
+            <div class="ticket-right">
+              <span class="priority">Urgent</span>
+              <span class="status">Open</span>
+            </div>
+          </label>
+
+          <label
+            for="ticket-4"
+            class="ticket"
+            data-status="closed"
+            data-priority="low"
+          >
+            <div class="ticket-left">
+              <div class="avatar">AR</div>
+              <div class="meta">
+                <div class="title">Question: invoice copy</div>
+                <div class="details">Alex R. — Yesterday</div>
+              </div>
+            </div>
+            <div class="ticket-right">
+              <span class="priority">Low</span>
+              <span class="status">Closed</span>
+            </div>
+          </label>
+        </aside>
+
+        <section class="preview" aria-live="polite">
+          <!-- Conversation panels (one per ticket). Hidden/shown by CSS based on selected-ticket radio -->
+          <article class="panel" data-ticket="1">
+            <header class="panel-header">
+              <h3>Payment not processed</h3>
+              <div class="panel-meta">John Doe — High priority — Open</div>
+            </header>
+            <div class="messages">
+              <div class="message from-customer">
+                <div class="who">John Doe <span class="time">2m</span></div>
+                <div class="bubble">
+                  I tried to pay but I keep getting an error on checkout.
+                </div>
+              </div>
+              <div class="message from-agent">
+                <div class="who">
+                  Support • Anna <span class="time">just now</span>
+                </div>
+                <div class="bubble">
+                  Thanks — can you share the last 4 digits of your card? Also
+                  any error code?
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-ticket="2">
+            <header class="panel-header">
+              <h3>Feature request: export CSV</h3>
+              <div class="panel-meta">Maria B. — Medium priority — Pending</div>
+            </header>
+            <div class="messages">
+              <div class="message from-customer">
+                <div class="who">Maria <span class="time">1h</span></div>
+                <div class="bubble">
+                  It would be great to export reports as CSV files.
+                </div>
+              </div>
+              <div class="message from-agent">
+                <div class="who">
+                  Support • Ben <span class="time">55m</span>
+                </div>
+                <div class="bubble">
+                  We're tracking this feature. I'll add your use-case to the
+                  ticket.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-ticket="3">
+            <header class="panel-header">
+              <h3>Site down for some users</h3>
+              <div class="panel-meta">Kevin L. — Urgent — Open</div>
+            </header>
+            <div class="messages">
+              <div class="message from-customer">
+                <div class="who">Kevin <span class="time">4h</span></div>
+                <div class="bubble">
+                  Several customers report 500 errors since this morning.
+                </div>
+              </div>
+              <div class="message from-agent">
+                <div class="who">
+                  Support • Ops <span class="time">3h</span>
+                </div>
+                <div class="bubble">
+                  Investigation started. We've routed traffic to the fallback
+                  cluster.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" data-ticket="4">
+            <header class="panel-header">
+              <h3>Question: invoice copy</h3>
+              <div class="panel-meta">Alex R. — Low priority — Closed</div>
+            </header>
+            <div class="messages">
+              <div class="message from-customer">
+                <div class="who">Alex <span class="time">1d</span></div>
+                <div class="bubble">Can I get a copy of my last invoice?</div>
+              </div>
+              <div class="message from-agent">
+                <div class="who">
+                  Support • Lucy <span class="time">23h</span>
+                </div>
+                <div class="bubble">
+                  Sent to your email. Let us know if you need anything else.
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

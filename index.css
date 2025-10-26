@@ -1,0 +1,365 @@
+:root {
+  /* Palette */
+  --bg: #0f1724;
+  --surface: #0b1220;
+  --muted: #94a3b8;
+  --text: #e6eef8;
+  --accent: #7c3aed;
+
+  --priority-urgent: #ef4444; /* red */
+  --priority-high: #f97316; /* orange */
+  --priority-medium: #f59e0b; /* amber */
+  --priority-low: #10b981; /* green */
+
+  --status-open: #0ea5e9;
+  --status-pending: #f59e0b;
+  --status-closed: #64748b;
+
+  --card-radius: 10px;
+  --gap: 12px;
+}
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100vh;
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #071122);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 20px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+  margin-bottom: 18px;
+}
+.branding h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.subtitle {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.search input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  min-width: 220px;
+}
+
+/* Status filters */
+.status-filters {
+  display: flex;
+  flex-direction: column;
+}
+.status-filters input {
+  display: none;
+}
+.filter-labels {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.filter-pill:hover {
+  transform: translateY(-1px);
+}
+
+/* highlight the active filter using the checked radio */
+input#filter-all:checked ~ .filter-labels label[for="filter-all"],
+input#filter-open:checked ~ .filter-labels label[for="filter-open"],
+input#filter-pending:checked ~ .filter-labels label[for="filter-pending"],
+input#filter-closed:checked ~ .filter-labels label[for="filter-closed"] {
+  background: linear-gradient(90deg, var(--accent), #5b21b6);
+  color: #fff;
+  border-color: rgba(124, 58, 237, 0.16);
+}
+
+/* Main layout */
+.main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+}
+.tickets {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  padding: 12px;
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+.tickets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.tickets .count {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.ticket:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.ticket-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1f2937, #111827);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-weight: 600;
+}
+.meta .title {
+  font-weight: 600;
+}
+.meta .details {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ticket-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.priority {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #081126;
+  font-weight: 700;
+}
+.status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Map priority to colors using data attributes */
+.ticket[data-priority="urgent"] .priority {
+  background: var(--priority-urgent);
+  color: #fff;
+}
+.ticket[data-priority="high"] .priority {
+  background: var(--priority-high);
+  color: #111;
+}
+.ticket[data-priority="medium"] .priority {
+  background: var(--priority-medium);
+  color: #111;
+}
+.ticket[data-priority="low"] .priority {
+  background: var(--priority-low);
+  color: #05120b;
+}
+
+/* Map status pill color (small accent) */
+.ticket[data-status="open"] .status {
+  color: var(--status-open);
+}
+.ticket[data-status="pending"] .status {
+  color: var(--status-pending);
+}
+.ticket[data-status="closed"] .status {
+  color: var(--status-closed);
+}
+
+/* Preview area */
+.preview {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.02)
+  );
+  padding: 16px;
+  border-radius: var(--card-radius);
+  min-height: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.panel {
+  display: none;
+}
+.panel-header h3 {
+  margin: 0;
+}
+.panel-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.messages {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.message {
+  max-width: 80%;
+  padding: 10px;
+  border-radius: 12px;
+}
+.message .who {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.message .bubble {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  border-radius: 8px;
+}
+.from-customer .who {
+  color: var(--muted);
+}
+.from-agent .bubble {
+  background: linear-gradient(
+    180deg,
+    rgba(124, 58, 237, 0.12),
+    rgba(124, 58, 237, 0.06)
+  );
+  border: 1px solid rgba(124, 58, 237, 0.06);
+}
+
+/* CSS-only: show the panel corresponding to the selected ticket radio */
+input[name="selected-ticket"] {
+  display: none;
+}
+input#ticket-1:checked ~ .main .preview article[data-ticket="1"],
+input#ticket-2:checked ~ .main .preview article[data-ticket="2"],
+input#ticket-3:checked ~ .main .preview article[data-ticket="3"],
+input#ticket-4:checked ~ .main .preview article[data-ticket="4"] {
+  display: block;
+}
+
+/* Show which ticket is selected in the list */
+input#ticket-1:checked ~ .main .tickets label[for="ticket-1"],
+input#ticket-2:checked ~ .main .tickets label[for="ticket-2"],
+input#ticket-3:checked ~ .main .tickets label[for="ticket-3"],
+input#ticket-4:checked ~ .main .tickets label[for="ticket-4"] {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.12),
+    rgba(124, 58, 237, 0.06)
+  );
+  border: 1px solid rgba(124, 58, 237, 0.12);
+}
+
+/* CSS-only filters: hide tickets not matching the active filter */
+/* Default: filter-all (checked) shows all. We'll target filter radios to hide */
+input[name="status-filter"] {
+  display: none;
+}
+/* when open filter selected, hide tickets not data-status=open */
+input#filter-open:checked
+  ~ .main
+  .tickets
+  label[data-status]:not([data-status="open"]) {
+  display: none;
+}
+/* when pending filter selected */
+input#filter-pending:checked
+  ~ .main
+  .tickets
+  label[data-status]:not([data-status="pending"]) {
+  display: none;
+}
+/* closed filter */
+input#filter-closed:checked
+  ~ .main
+  .tickets
+  label[data-status]:not([data-status="closed"]) {
+  display: none;
+}
+
+/* small screens */
+@media (max-width: 880px) {
+  header {
+    flex-direction: column;
+  }
+  .branding {
+    text-align: center;
+  }
+  .controls {
+    flex-direction: column;
+  }
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .tickets {
+    order: 1;
+  }
+  .preview {
+    order: 2;
+    margin-top: 10px;
+  }
+}
+
+/* Accessibility focus */
+.ticket:focus {
+  outline: 3px solid rgba(124, 58, 237, 0.2);
+}
